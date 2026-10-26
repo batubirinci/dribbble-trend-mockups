@@ -38,7 +38,3 @@ Invoke it with `/dribbble-trend-mockups-flash <what you are designing>`.
 - `scripts/select_shots.py`: selects the newest shots from the Hasat exports and writes a manifest.
 - `scripts/mockup-shot.mjs`: takes a screenshot of each prototype state.
 - `workflows/analyze-trends.js`, `workflows/build-prototypes.js`: workflow scripts for parallel analysis and prototyping.
-
-## Example
-
-`examples/flash-tarifce/`: output of a flash test run (two prototypes + screenshots) for a recipe app.
