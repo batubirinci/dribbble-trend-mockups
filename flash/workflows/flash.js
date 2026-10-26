@@ -51,7 +51,7 @@ log(`${shots.length}/${A.count} shots analyzed`)
 phase('Synthesize')
 const syn = await agent(
   `${CONTEXT}\nPer-shot analysis of ${shots.length} recent Dribbble shots (manifest ${A.manifest}; open 4-6 exemplar images with Read before deciding).
-Count trends by distinct concept, not by shot. Then exactly 2 DIRECTIONS, clearly different from each other and from every rejected mockup, each with a different hero element, buildable in HTML/CSS with Google Fonts, respecting the verified constraints. States to design: ${A.states.join(', ')}.
+Count trends by distinct concept, not by shot; a shot is either a trend exemplar or an anti-trend example, never both. Do not copy one reference's exact hex values or copy text: adapt. Then exactly 2 DIRECTIONS, clearly different from each other and from every rejected mockup, each with a different hero element, buildable in HTML/CSS with Google Fonts, respecting the verified constraints. States to design: ${A.states.join(', ')}.
 ${JSON.stringify(shots)}`,
   { label: 'synthesize', phase: 'Synthesize', schema: SYN })
 
