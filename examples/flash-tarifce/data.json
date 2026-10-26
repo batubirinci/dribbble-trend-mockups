@@ -1,0 +1,19 @@
+{
+  "note": "Test content for a skill dry run. All values are illustrative and must be labelled as sample data ('örnek').",
+  "app": "Tarifçe — tarif paylaşım web uygulaması (Türkçe arayüz)",
+  "search_examples": ["30 dakikada akşam yemeği", "zeytinyağlı", "glutensiz tatlı", "kıymalı ama fırınsız"],
+  "results_query": "30 dakikada akşam yemeği",
+  "recipes": [
+    { "id": "r1", "title": "Fırında Limonlu Tavuk But", "author": "Elif Kaya", "minutes": 35, "difficulty": "Kolay", "rating": 4.8, "ratings": 1240, "tags": ["tavuk", "fırın"], "kcal": 520 },
+    { "id": "r2", "title": "Zeytinyağlı Taze Fasulye", "author": "Mehmet Arslan", "minutes": 40, "difficulty": "Kolay", "rating": 4.7, "ratings": 860, "tags": ["zeytinyağlı", "sebze"], "kcal": 210 },
+    { "id": "r3", "title": "Kremalı Mantarlı Makarna", "author": "Zeynep Ak", "minutes": 20, "difficulty": "Kolay", "rating": 4.6, "ratings": 2110, "tags": ["makarna", "vejetaryen"], "kcal": 610 },
+    { "id": "r4", "title": "Mercimek Köftesi", "author": "Ayşe Demir", "minutes": 30, "difficulty": "Orta", "rating": 4.9, "ratings": 3420, "tags": ["vegan", "meze"], "kcal": 180 },
+    { "id": "r5", "title": "Sebzeli Somon Paketi", "author": "Can Öztürk", "minutes": 25, "difficulty": "Kolay", "rating": 4.5, "ratings": 540, "tags": ["balık", "fırın"], "kcal": 430 },
+    { "id": "r6", "title": "Fırınsız Kıymalı Börek", "author": "Selin Yıldız", "minutes": 30, "difficulty": "Orta", "rating": 4.6, "ratings": 980, "tags": ["kıyma", "tava"], "kcal": 560 }
+  ],
+  "detail_recipe": {
+    "id": "r4", "title": "Mercimek Köftesi", "servings": 6, "minutes": 30,
+    "ingredients": ["1 su bardağı kırmızı mercimek", "2 su bardağı sıcak su", "1,5 su bardağı ince bulgur", "1 kuru soğan", "1 yemek kaşığı salça", "Yarım demet maydanoz", "4 dal yeşil soğan", "Kimyon, pul biber, tuz", "4 yemek kaşığı zeytinyağı", "Yarım limon suyu"],
+    "steps": ["Mercimeği sıcak suyla haşlayın, suyunu çekince ocaktan alın.", "Bulguru ekleyip kapağı kapalı 15 dakika demlendirin.", "Soğanı zeytinyağında kavurun, salçayı ekleyin.", "Tüm malzemeyi yoğurun, yeşillikleri ekleyin.", "Elle şekil verip marul yaprağında servis edin."]
+  }
+}
