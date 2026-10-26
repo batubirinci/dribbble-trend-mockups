@@ -15,6 +15,16 @@ git clone https://github.com/batubirinci/dribbble-trend-mockups ~/.claude/skills
 
 Restart Claude Code, then invoke it with `/dribbble-trend-mockups <what you are designing>`. You can also say something like "these mockups feel dated, pull current designs from Dribbble".
 
+## Flash version
+
+`flash/` is a smaller, faster variant of the same skill: 4–5 searches, 40 shots, 2 directions and 8 agents in a single workflow. The critique pass is kept. Install it next to the main skill:
+
+```bash
+ln -s ~/.claude/skills/dribbble-trend-mockups/flash ~/.claude/skills/dribbble-trend-mockups-flash
+```
+
+Invoke it with `/dribbble-trend-mockups-flash <what you are designing>`.
+
 ## Requirements
 
 - **[Hasat](https://github.com/batubirinci/hasat):** the MCP server and its Chrome extension, used to collect the shots.
