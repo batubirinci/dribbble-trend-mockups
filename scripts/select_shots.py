@@ -7,7 +7,8 @@ Inputs (all from Hasat, see SKILL.md step 1):
   --ld       (optional, repeatable) JSON exports of scrape mode="api" runs over the search pages'
              embedded JSON-LD ItemList; when given, only shots listed there are kept (drops boosted ads)
              and their title / shot URL / designer are added to the manifest
-Output: <out>/NNN-<uploadId>.jpg (max 1000px) and <out>/manifest.json, newest first.
+Output: <out>/NNN-<uploadId>.webp (cwebp) or .jpg (macOS sips), long side ≤1000px, and <out>/manifest.json,
+newest first. With neither tool the original file is copied unresized.
 
 Recency: shot ids (from --ld) and userupload ids grow over time; sorting desc ≈ newest first. Shot id wins
 because an old shot whose image was re-uploaded carries a new upload id.
@@ -65,16 +66,25 @@ def main():
 
     picked = sorted(((u, s) for u, s in shots.items() if s["w"] >= 800), key=age_key)[: a.top]
     os.makedirs(a.out, exist_ok=True)
-    sips = shutil.which("sips")
+    # Read's token cost follows pixels, not bytes: every path caps the long side at 1000px when it can.
+    # cwebp keeps WebP (~3x smaller than the JPEG sips writes); sips cannot write WebP.
+    cwebp, sips = shutil.which("cwebp"), shutil.which("sips")
     man = []
     for rank, (uid, s) in enumerate(picked, 1):
         src = glob.glob(os.path.join(a.images_dir, f"{s['i'] + 1}.*"))
         if not src:
             continue
-        dst = os.path.join(a.out, f"{rank:03d}-{uid}.jpg")
-        if sips:
+        base = os.path.join(a.out, f"{rank:03d}-{uid}")
+        dst = None
+        if cwebp and not src[0].lower().endswith(".gif"):
+            dst = base + ".webp"
+            # -resize W 0 keeps the aspect ratio; source images are landscape, so width is the long side
+            subprocess.run([cwebp, "-quiet", "-q", "80", "-resize", "1000", "0", src[0], "-o", dst], capture_output=True)
+        if (not dst or not os.path.exists(dst)) and sips:
+            dst = base + ".jpg"
             subprocess.run([sips, "-s", "format", "jpeg", "-Z", "1000", src[0], "--out", dst], capture_output=True)
-        else:  # ponytail: no resize off macOS; Read handles the original webp/png too, just at a higher token cost
+        if not dst or not os.path.exists(dst):  # ponytail: no resizer; Read handles the original, at a higher token cost
+            dst = base + os.path.splitext(src[0])[1]
             shutil.copy(src[0], dst)
         if os.path.exists(dst):
             man.append({"rank": rank, "upload_id": uid, "file": dst, "alt": s["alt"][:160],

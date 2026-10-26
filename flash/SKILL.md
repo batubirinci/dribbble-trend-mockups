@@ -21,7 +21,7 @@ Script'ler ana skill'den gelir. `<ana>`, bu klasörün gerçek yolunun üst klas
 
 ## Akış
 1. **Teşhis:** tek `AskUserQuestion` (multiSelect): neyi sevmedi, ilk ekranda ne olmalı. Reddedilen maketleri birer satırla yaz (`rejected`).
-2. **Topla (Hasat, `browser:"chrome"`):** 4–5 arama URL'si `https://dribbble.com/search/<terim>`.
+2. **Topla (Hasat, `browser:"auto"`; Chrome eklentisi bağlı değilse headless da çalışır):** 4–5 arama URL'si `https://dribbble.com/search/<terim>`.
    - Görseller: tek `scrape mode:"images"` koşusu, `images:{largest_only:true, exclude:["avatar","icon"], min_width:800}`; ardından `export_run json` ve `export_run images_dir template:"{index}"` (klasör: cevaptaki `path`).
    - Shot listesi: her arama için `scrape mode:"api" api:{url_pattern:"embedded:ld_json/0", items_path:"$.@graph[?(@['@type']=='ItemList')].itemListElement"}` ve `export_run json`.
 3. **Seç:** `python3 -I <ana>/scripts/select_shots.py --images <img.json> --images-dir <dir> --ld <q1.json> … --top 40 --out <scratchpad>/dribbble`

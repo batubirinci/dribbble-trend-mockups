@@ -30,7 +30,7 @@ Invoke it with `/dribbble-trend-mockups-flash <what you are designing>`.
 - **[Hasat](https://github.com/batubirinci/hasat):** the MCP server and its Chrome extension, used to collect the shots.
 - **Python 3.**
 - **Node, plus `playwright` in the project:** used for prototype screenshots.
-- **macOS `sips`:** used to resize images. On other systems the originals are used.
+- **Image resizing (optional):** `cwebp` (libwebp, keeps WebP, smallest) or macOS `sips` (JPEG). Without either, the originals are used.
 
 ## Contents
 

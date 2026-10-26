@@ -33,7 +33,7 @@ ${A.rejected.map((r, i) => `  (${i + 1}) ${r}`).join('\n')}
 - Quality bar: a current top Dribbble shot built for real, not a template. Alignment, spacing rhythm, type scale, tabular numerals.
 DIRECTION BRIEF
 ${d.brief}
-Reference images — open each with Read before designing: ${d.refs} (files in ${A.refsDir}, named NNN-<id>.jpg, NNN = zero-padded rank).`
+Reference images — open each with Read before designing: ${d.refs} (files in ${A.refsDir}, named NNN-<id>.webp or .jpg, NNN = zero-padded rank).`
 
 const shots = (d, suffix) => A.states.map(s =>
   `node ${A.shotScript} "${A.outDir}/${d.file}#${s}" ${A.shotsDir}/${d.key}-${s}${suffix}.png 1440 900`).join('\n')
